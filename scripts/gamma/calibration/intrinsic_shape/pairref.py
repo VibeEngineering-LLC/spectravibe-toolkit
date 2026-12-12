@@ -31,7 +31,7 @@ def xray_blend(element, lines):
     E - интенсивностно-взвешенное среднее энергий, dE - максимальное из 0.05 и
     интенсивностно-взвешенного стандартного отклонения энергий.
     """
-    path = DATA_DIR / "xray_lines_lsrm.csv"
+    path = DATA_DIR / "xray_lines.csv"
     selected = []
     with open(path, newline='', encoding='utf-8') as f:
         reader = csv.DictReader(f)

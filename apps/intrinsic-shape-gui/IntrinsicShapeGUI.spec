@@ -14,7 +14,7 @@ QT_BINS = [(os.path.join(QT_PLUGINS, sub, f), os.path.join("PySide6", "plugins",
 a = Analysis([os.path.join(ROOT, "src", "isgui", "__main__.py")], pathex=[os.path.join(ROOT, "src"), SCRIPTS], binaries=QT_BINS,
     datas=[(PRESETS, "gamma/calibration/intrinsic_shape/presets"),   # ecal/selftest ищут пресеты рядом с модулем
            (os.path.join(TK, "data", "nuclides.json"), "data"),   # ядерные данные toolkit (реперы пары)
-           (os.path.join(TK, "data", "xray_lines_lsrm.csv"), "data"),
+           (os.path.join(TK, "data", "xray_lines.csv"), "data"),
            (os.path.join(SCRIPTS, "gamma", "calibration", "nai_shape", "profiles"), "gamma/calibration/nai_shape/profiles"),   # профили NaI
            (os.path.join(ROOT, "src", "isgui", "_build_sha.txt"), "isgui")],   # sha сборки для версии 0.2.0-beta.<sha> (пишет build.bat)
     hiddenimports=[IS + m for m in ("core", "register", "ops", "ecal", "peakfit", "fwhm", "netxml", "background",

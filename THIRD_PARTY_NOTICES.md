@@ -9,6 +9,8 @@
 - **ЛСРМ** — пороги из таблицы 14-1 методических материалов (`ci_thresholds.py`).
 - **Аспект** — структура заголовка формата `.spc` (`scripts/gamma/io/aspect_spc.py`).
 - **NIST** — массовые коэффициенты ослабления и энергии рентгеновских линий (`scripts/gamma/dose/data/nai_mu_rho_nist.csv`, `data/xrf_lines.json`).
+- **xraylib** (T. Schoonjans и др., лицензия BSD) — энергии и радиационные вероятности рентгеновских переходов (`data/xray_lines.csv`); нужна только для пересборки таблицы.
+- **DDEP / LNE-LNHB** — интенсивности групп L-излучения Np при распаде Am-241 (`data/xray_lines.csv`).
 
 Зависимости Python (numpy, scipy, matplotlib, reportlab, defusedxml) в репозиторий не включены и устанавливаются отдельно под своими лицензиями.
 
