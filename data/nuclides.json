@@ -1,32 +1,37 @@
 {
   "_schema": {
-    "version": "0.7",
+    "version": "0.8",
     "fields": {
       "T_half_s": "half-life in seconds (Infinity for practically stable)",
       "lines": "array of [E_keV, I_gamma_percent, sigma_I_percent_abs]",
       "parent": "parent nuclide name, if a daughter in a chain",
-      "daughters": "list of immediate daughters with relevant gamma emission",
+      "daughters": "immediate daughters with branch >= 0.01 %; an isomer (Xm) is listed when the parent populates a daughter level with T½ >= 1 s",
       "chain": "identifier of the decay chain (Th-232, U-238, U-235)",
       "is_cascade": "true if cascade emitter (TCS-affected at close geometry)",
-      "ic_xrays": "K X-rays from internal conversion of the metastable daughter, [E_keV, I_percent]",
+      "ic_xrays": "K X-rays emitted in the decay (L groups if there are no K lines >= 0.1 %), [E_keV, I_percent], DDEP/LNE-LNHB",
       "tcs_type": "Optional. True coincidence summing classification. One of 'chain_progeny' (natural decay chain member; TCS in close geometry), 'calibration_source' (cascade emitter used as calibration standard), 'single_line' (no significant TCS expected). Absent for nuclides not yet classified.",
       "roles": "array of taxonomy v2 roles (Clean Taxonomy 2026-06-07): one or more of {'norm_primordial', 'cosmogenic', 'chernobyl_legacy', 'fresh_fission_short', 'fresh_fission_medium', 'fresh_fission_actinide', 'medical_diagnostic', 'medical_therapeutic', 'calibration_primary', 'calibration_secondary', 'calibration_rare', 'calibration_low_energy'}. Cross-role nuclides have multiple values (e.g. Cs-137 = ['chernobyl_legacy', 'calibration_primary', 'fresh_fission_medium']). Beta-pure nuclides (Sr-90/Y-90/Sr-89/Pm-147) deliberately omitted from library — no gamma signal.",
       "tenorm_relevant": "true for industrial-NORM relevant entries (fly ash / phosphate / zircon / oil-pipe scale matrices). Set per brief F-LIB-EXTENSION 2026-06-07: K-40, Th-232, Tl-208, Ra-226, Bi-214, Pb-210.",
       "decay_modes": "array of dominant decay modes >0.1%: {'alpha', 'beta_minus', 'beta_plus', 'ec', 'it', 'sf'}. Dominant branch first."
     },
-    "sources": "γ-lines from IAEA Live Chart API (https://www-nds.iaea.org/relnsd/v1/data) — fetched 2026-06-01. T_half_s / chain / daughters / ic_xrays: статически из 03b_nuclide_library.md + LSRM library.",
+    "sources": "Гамма-линии: IAEA LiveChart (https://www-nds.iaea.org/relnsd/v1/data, кэш references/iaea_cache/). T_half_s, daughters, parent, chain, ic_xrays: DDEP/LNE-LNHB (http://www.lnhb.fr/nuclides/<нуклид>.lara.txt, получено 2026-12-12), при отсутствии нуклида в DDEP — IAEA LiveChart.",
     "scope": "Working set for gamma-spectrum-analysis skill: natural background, common calibration sources, common contamination/medical isotopes.",
-    "last_updated": "2026-06-07",
+    "last_updated": "2026-12-12",
     "changelog": [
       {
         "version": "0.7",
         "date": "2026-06-07",
         "change": "F-LIB-EXTENSION: applied operator-locked Clean Taxonomy v2. Backfilled roles/tenorm_relevant/chain/parent/daughters on 31 existing entries per operator-locked table (2026-06-07). Created Ra-228 (was missing). Restored physically-correct chain back-references (Th-228 parent: Ra-228 -> Ac-228; Pb-210 parent: Bi-214 -> Po-214; Ra-226 daughters: [Pb-214,Bi-214] -> [Rn-222]; Pb-214 parent: Rn-222 -> Po-218). Refined role vocabulary: norm_cosmogenic -> cosmogenic (Be-7, Na-22); fresh_fission -> fresh_fission_short (I-131), fresh_fission_medium (Cs-137, Cs-134); calibration_rare -> calibration_secondary (Cs-134); calibration_primary -> calibration_low_energy (Am-241). Ti-44/Sc-44 chain field cleared (not a NORM chain, was incorrectly set). IAEA-fetched lines and T_half_s untouched."
+      },
+      {
+        "version": "0.8",
+        "date": "2026-12-12",
+        "change": "T½, дочерние нуклиды, цепочки, ic_xrays заново получены из DDEP/LNE-LNHB и IAEA LiveChart."
       }
     ]
   },
   "Ac-227": {
-    "T_half_s": 686740000.0,
+    "T_half_s": 687060000.0,
     "parent": "Pa-231",
     "chain": "U-235",
     "daughters": [
@@ -46,7 +51,7 @@
     "tenorm_relevant": false
   },
   "Ac-228": {
-    "T_half_s": 22118,
+    "T_half_s": 22140.0,
     "chain": "Th-232",
     "lines": [
       [
@@ -356,7 +361,7 @@
     ]
   },
   "Am-241": {
-    "T_half_s": 13640000000.0,
+    "T_half_s": 13652000000.0,
     "lines": [
       [
         26.3446,
@@ -376,12 +381,24 @@
     ],
     "ic_xrays": [
       [
-        13.95,
-        13.3
+        11.89,
+        0.844
       ],
       [
-        17.75,
-        19.4
+        13.852,
+        13.02
+      ],
+      [
+        15.876,
+        0.384
+      ],
+      [
+        16.96,
+        18.58
+      ],
+      [
+        21.16,
+        4.83
       ]
     ],
     "roles": [
@@ -394,7 +411,7 @@
     ]
   },
   "Am-243": {
-    "T_half_s": 232420000000.0,
+    "T_half_s": 232500000000.0,
     "daughters": [
       "Np-239"
     ],
@@ -436,7 +453,7 @@
     "tenorm_relevant": false
   },
   "Ba-133": {
-    "T_half_s": 332000000.0,
+    "T_half_s": 332580000.0,
     "lines": [
       [
         53.1622,
@@ -495,7 +512,7 @@
     ]
   },
   "Ba-140": {
-    "T_half_s": 1101600.0,
+    "T_half_s": 1101860.0,
     "daughters": [
       "La-140"
     ],
@@ -552,7 +569,7 @@
     "tenorm_relevant": false
   },
   "Be-7": {
-    "T_half_s": 4592160,
+    "T_half_s": 4598000.0,
     "lines": [
       [
         477.6035,
@@ -569,7 +586,7 @@
     ]
   },
   "Bi-207": {
-    "T_half_s": 994574880,
+    "T_half_s": 1038000000.0,
     "lines": [
       [
         569.698,
@@ -607,11 +624,12 @@
     ]
   },
   "Bi-211": {
-    "T_half_s": 128.4,
+    "T_half_s": 129.0,
     "parent": "Pb-211",
     "chain": "U-235",
     "daughters": [
-      "Tl-207"
+      "Tl-207",
+      "Po-211"
     ],
     "is_cascade": false,
     "lines": [
@@ -632,7 +650,7 @@
     "tenorm_relevant": false
   },
   "Bi-212": {
-    "T_half_s": 3633,
+    "T_half_s": 3632.4,
     "parent": "Pb-212",
     "chain": "Th-232",
     "lines": [
@@ -698,12 +716,12 @@
     ],
     "tenorm_relevant": false,
     "daughters": [
-      "Tl-208",
-      "Po-212"
+      "Po-212",
+      "Tl-208"
     ]
   },
   "Bi-214": {
-    "T_half_s": 1194,
+    "T_half_s": 1188.0,
     "parent": "Pb-214",
     "chain": "U-238",
     "lines": [
@@ -929,7 +947,7 @@
     ]
   },
   "Cd-109": {
-    "T_half_s": 39865000,
+    "T_half_s": 39908000.0,
     "lines": [
       [
         88.0336,
@@ -939,20 +957,20 @@
     ],
     "ic_xrays": [
       [
-        22.16,
-        30.0
+        21.9906,
+        29.21
       ],
       [
-        22.0,
-        16.0
+        22.16317,
+        55.1
       ],
       [
-        24.94,
-        4.7
+        25.0002,
+        15.25
       ],
       [
-        25.46,
-        0.91
+        25.4843,
+        2.65
       ]
     ],
     "roles": [
@@ -960,11 +978,12 @@
     ],
     "tenorm_relevant": false,
     "daughters": [
+      "Ag-109m",
       "Ag-109"
     ]
   },
   "Ce-139": {
-    "T_half_s": 11893118.0,
+    "T_half_s": 11892200.0,
     "daughters": [
       "La-139"
     ],
@@ -986,7 +1005,7 @@
     "tenorm_relevant": false
   },
   "Ce-141": {
-    "T_half_s": 2807100.0,
+    "T_half_s": 2808300.0,
     "daughters": [
       "Pr-141"
     ],
@@ -1008,8 +1027,9 @@
     "tenorm_relevant": false
   },
   "Ce-144": {
-    "T_half_s": 24613400.0,
+    "T_half_s": 24614000.0,
     "daughters": [
+      "Pr-144m",
       "Pr-144"
     ],
     "is_cascade": false,
@@ -1045,7 +1065,7 @@
     "tenorm_relevant": false
   },
   "Cm-244": {
-    "T_half_s": 571100000.0,
+    "T_half_s": 571500000.0,
     "daughters": [
       "Pu-240"
     ],
@@ -1061,7 +1081,7 @@
     "tenorm_relevant": false
   },
   "Co-57": {
-    "T_half_s": 23470000.0,
+    "T_half_s": 23484400.0,
     "lines": [
       [
         14.4129,
@@ -1093,7 +1113,7 @@
     ]
   },
   "Co-60": {
-    "T_half_s": 166300000.0,
+    "T_half_s": 166340000.0,
     "lines": [
       [
         1173.228,
@@ -1117,7 +1137,7 @@
     ]
   },
   "Cs-134": {
-    "T_half_s": 65100000.0,
+    "T_half_s": 65146000.0,
     "lines": [
       [
         475.365,
@@ -1177,7 +1197,7 @@
     ]
   },
   "Cs-137": {
-    "T_half_s": 948000000.0,
+    "T_half_s": 947300000.0,
     "lines": [
       [
         661.657,
@@ -1187,20 +1207,20 @@
     ],
     "ic_xrays": [
       [
-        32.06,
+        31.8174,
         1.99
       ],
       [
-        32.19,
-        3.64
+        32.1939,
+        3.66
       ],
       [
-        36.38,
-        0.66
+        36.4457,
+        1.078
       ],
       [
-        37.26,
-        0.13
+        37.3317,
+        0.272
       ]
     ],
     "tcs_type": "single_line",
@@ -1211,11 +1231,12 @@
     ],
     "tenorm_relevant": false,
     "daughters": [
-      "Ba-137m"
+      "Ba-137m",
+      "Ba-137"
     ]
   },
   "Eu-152": {
-    "T_half_s": 427600000.0,
+    "T_half_s": 426700000.0,
     "lines": [
       [
         121.7817,
@@ -1435,9 +1456,10 @@
     ]
   },
   "Eu-154": {
-    "T_half_s": 271469088.0,
+    "T_half_s": 271420000.0,
     "daughters": [
-      "Gd-154"
+      "Gd-154",
+      "Sm-154"
     ],
     "is_cascade": true,
     "lines": [
@@ -1608,7 +1630,7 @@
     "tenorm_relevant": false
   },
   "Eu-155": {
-    "T_half_s": 149878368.0,
+    "T_half_s": 149990000.0,
     "daughters": [
       "Gd-155"
     ],
@@ -1655,7 +1677,7 @@
     "tenorm_relevant": false
   },
   "F-18": {
-    "T_half_s": 6586.2,
+    "T_half_s": 6584.0,
     "daughters": [
       "O-18"
     ],
@@ -1672,7 +1694,7 @@
     "tenorm_relevant": false
   },
   "Ga-67": {
-    "T_half_s": 281836.8,
+    "T_half_s": 281776.0,
     "daughters": [
       "Zn-67"
     ],
@@ -1724,7 +1746,7 @@
     "tenorm_relevant": false
   },
   "Ga-68": {
-    "T_half_s": 4062.6,
+    "T_half_s": 4070.0,
     "daughters": [
       "Zn-68"
     ],
@@ -1752,7 +1774,7 @@
     "tenorm_relevant": false
   },
   "Ho-166": {
-    "T_half_s": 96624.0,
+    "T_half_s": 96510.0,
     "daughters": [
       "Er-166"
     ],
@@ -1789,8 +1811,9 @@
     "tenorm_relevant": false
   },
   "I-123": {
-    "T_half_s": 47628.0,
+    "T_half_s": 47604.0,
     "daughters": [
+      "Te-123m",
       "Te-123"
     ],
     "is_cascade": false,
@@ -1831,7 +1854,7 @@
     "tenorm_relevant": false
   },
   "I-125": {
-    "T_half_s": 5132160.0,
+    "T_half_s": 5131100.0,
     "daughters": [
       "Te-125"
     ],
@@ -1853,7 +1876,7 @@
     "tenorm_relevant": false
   },
   "I-131": {
-    "T_half_s": 692928,
+    "T_half_s": 693210.0,
     "lines": [
       [
         80.185,
@@ -1907,11 +1930,12 @@
     ],
     "tenorm_relevant": false,
     "daughters": [
+      "Xe-131m",
       "Xe-131"
     ]
   },
   "I-132": {
-    "T_half_s": 8280.0,
+    "T_half_s": 8262.0,
     "parent": "Te-132",
     "daughters": [
       "Xe-132"
@@ -2204,8 +2228,9 @@
     "tenorm_relevant": false
   },
   "I-133": {
-    "T_half_s": 74988.0,
+    "T_half_s": 75130.0,
     "daughters": [
+      "Xe-133m",
       "Xe-133"
     ],
     "is_cascade": false,
@@ -2331,8 +2356,9 @@
     "tenorm_relevant": false
   },
   "In-111": {
-    "T_half_s": 242333.0,
+    "T_half_s": 242343.0,
     "daughters": [
+      "Cd-111m",
       "Cd-111"
     ],
     "is_cascade": true,
@@ -2358,7 +2384,7 @@
     "tenorm_relevant": false
   },
   "K-40": {
-    "T_half_s": 3.94e+16,
+    "T_half_s": 3.952e+16,
     "lines": [
       [
         1460.82,
@@ -2372,12 +2398,12 @@
     ],
     "tenorm_relevant": true,
     "daughters": [
-      "Ar-40",
-      "Ca-40"
+      "Ca-40",
+      "Ar-40"
     ]
   },
   "La-140": {
-    "T_half_s": 145066.0,
+    "T_half_s": 145029.0,
     "parent": "Ba-140",
     "daughters": [
       "Ce-140"
@@ -2485,7 +2511,7 @@
     "tenorm_relevant": false
   },
   "Lu-177": {
-    "T_half_s": 574380.0,
+    "T_half_s": 574070.0,
     "daughters": [
       "Hf-177"
     ],
@@ -2527,7 +2553,7 @@
     "tenorm_relevant": false
   },
   "Mn-54": {
-    "T_half_s": 26960000.0,
+    "T_half_s": 26973200.0,
     "lines": [
       [
         834.848,
@@ -2544,9 +2570,10 @@
     ]
   },
   "Mo-99": {
-    "T_half_s": 237384.0,
+    "T_half_s": 237420.0,
     "daughters": [
-      "Tc-99m"
+      "Tc-99m",
+      "Tc-99"
     ],
     "is_cascade": false,
     "lines": [
@@ -2591,7 +2618,7 @@
     "tenorm_relevant": false
   },
   "Na-22": {
-    "T_half_s": 82100000.0,
+    "T_half_s": 82140000.0,
     "lines": [
       [
         1274.537,
@@ -2611,7 +2638,7 @@
     ]
   },
   "Nb-95": {
-    "T_half_s": 3023222.0,
+    "T_half_s": 3023040.0,
     "parent": "Zr-95",
     "daughters": [
       "Mo-95"
@@ -2706,7 +2733,7 @@
     "tenorm_relevant": false
   },
   "Pa-231": {
-    "T_half_s": 1034400000000.0,
+    "T_half_s": 1031000000000.0,
     "parent": "Th-231",
     "chain": "U-235",
     "daughters": [
@@ -2800,7 +2827,7 @@
     "tenorm_relevant": false
   },
   "Pa-234m": {
-    "T_half_s": 70.2,
+    "T_half_s": 69.5,
     "parent": "Th-234",
     "chain": "U-238",
     "lines": [
@@ -2825,7 +2852,7 @@
     ]
   },
   "Pb-210": {
-    "T_half_s": 700000000.0,
+    "T_half_s": 701500000.0,
     "parent": "Po-214",
     "chain": "U-238",
     "lines": [
@@ -2888,7 +2915,7 @@
     "tenorm_relevant": false
   },
   "Pb-212": {
-    "T_half_s": 38304,
+    "T_half_s": 38268.0,
     "chain": "Th-232",
     "lines": [
       [
@@ -2918,7 +2945,7 @@
     ]
   },
   "Pb-214": {
-    "T_half_s": 1608,
+    "T_half_s": 1615.0,
     "parent": "Po-218",
     "chain": "U-238",
     "lines": [
@@ -2988,7 +3015,7 @@
     ]
   },
   "Po-210": {
-    "T_half_s": 11957000.0,
+    "T_half_s": 11955710.0,
     "parent": "Bi-210",
     "chain": "U-238",
     "daughters": [
@@ -3006,7 +3033,7 @@
     "tenorm_relevant": false
   },
   "Pr-144": {
-    "T_half_s": 1036.8,
+    "T_half_s": 1037.4,
     "parent": "Ce-144",
     "daughters": [
       "Nd-144"
@@ -3034,7 +3061,7 @@
     "tenorm_relevant": false
   },
   "Ra-223": {
-    "T_half_s": 987552.0,
+    "T_half_s": 987600.0,
     "parent": "Th-227",
     "chain": "U-235",
     "daughters": [
@@ -3119,7 +3146,7 @@
     "tenorm_relevant": false
   },
   "Ra-224": {
-    "T_half_s": 313000,
+    "T_half_s": 313720.0,
     "parent": "Th-228",
     "chain": "Th-232",
     "lines": [
@@ -3138,7 +3165,7 @@
     ]
   },
   "Ra-226": {
-    "T_half_s": 50500000000.0,
+    "T_half_s": 50490000000.0,
     "chain": "U-238",
     "daughters": [
       "Rn-222"
@@ -3157,9 +3184,10 @@
     "parent": "Th-230"
   },
   "Re-186": {
-    "T_half_s": 321321.6,
+    "T_half_s": 321290.0,
     "daughters": [
-      "Os-186"
+      "Os-186",
+      "W-186"
     ],
     "is_cascade": false,
     "lines": [
@@ -3242,7 +3270,7 @@
     "tenorm_relevant": false
   },
   "Rh-106": {
-    "T_half_s": 29.8,
+    "T_half_s": 30.1,
     "parent": "Ru-106",
     "daughters": [
       "Pd-106"
@@ -3290,7 +3318,7 @@
     "tenorm_relevant": false
   },
   "Rn-219": {
-    "T_half_s": 3.96,
+    "T_half_s": 3.98,
     "parent": "Ra-223",
     "chain": "U-235",
     "daughters": [
@@ -3324,8 +3352,9 @@
     "tenorm_relevant": false
   },
   "Ru-103": {
-    "T_half_s": 3391000.0,
+    "T_half_s": 3390940.8,
     "daughters": [
+      "Rh-103m",
       "Rh-103"
     ],
     "is_cascade": false,
@@ -3376,7 +3405,7 @@
     "tenorm_relevant": false
   },
   "Ru-106": {
-    "T_half_s": 32114000.0,
+    "T_half_s": 32100000.0,
     "daughters": [
       "Rh-106"
     ],
@@ -3392,7 +3421,7 @@
     "tenorm_relevant": false
   },
   "Sb-125": {
-    "T_half_s": 87045178.0,
+    "T_half_s": 87051000.0,
     "daughters": [
       "Te-125m",
       "Te-125"
@@ -3495,7 +3524,7 @@
     "tenorm_relevant": false
   },
   "Sc-44": {
-    "T_half_s": 14292.0,
+    "T_half_s": 14290.0,
     "parent": "Ti-44",
     "lines": [
       [
@@ -3514,7 +3543,7 @@
     ]
   },
   "Sm-153": {
-    "T_half_s": 167400.0,
+    "T_half_s": 166626.7,
     "daughters": [
       "Eu-153"
     ],
@@ -3561,7 +3590,7 @@
     "tenorm_relevant": false
   },
   "Tc-99m": {
-    "T_half_s": 21624.0,
+    "T_half_s": 21624.1,
     "parent": "Mo-99",
     "daughters": [
       "Tc-99"
@@ -3585,7 +3614,7 @@
     "tenorm_relevant": false
   },
   "Te-132": {
-    "T_half_s": 276826.0,
+    "T_half_s": 279100.0,
     "daughters": [
       "I-132"
     ],
@@ -3622,7 +3651,7 @@
     "tenorm_relevant": false
   },
   "Th-227": {
-    "T_half_s": 1614000.0,
+    "T_half_s": 1615420.8,
     "parent": "Ac-227",
     "chain": "U-235",
     "daughters": [
@@ -3841,7 +3870,7 @@
     "tenorm_relevant": false
   },
   "Th-228": {
-    "T_half_s": 60307329,
+    "T_half_s": 60356000.0,
     "parent": "Ac-228",
     "chain": "Th-232",
     "lines": [
@@ -3875,7 +3904,7 @@
     ]
   },
   "Th-230": {
-    "T_half_s": 2379300000000.0,
+    "T_half_s": 2385198692863.5615,
     "parent": "U-234",
     "chain": "U-238",
     "daughters": [
@@ -3899,7 +3928,7 @@
     "tenorm_relevant": false
   },
   "Th-231": {
-    "T_half_s": 91872.0,
+    "T_half_s": 91879.0,
     "parent": "U-235",
     "chain": "U-235",
     "daughters": [
@@ -3978,7 +4007,7 @@
     "tenorm_relevant": false
   },
   "Th-232": {
-    "T_half_s": 4.4339e+17,
+    "T_half_s": 4.424e+17,
     "chain": "Th-232",
     "daughters": [
       "Ra-228"
@@ -4001,7 +4030,7 @@
     "tenorm_relevant": true
   },
   "Th-234": {
-    "T_half_s": 2082000.0,
+    "T_half_s": 2082200.0,
     "chain": "U-238",
     "lines": [
       [
@@ -4031,11 +4060,12 @@
     "tenorm_relevant": false,
     "parent": "U-238",
     "daughters": [
-      "Pa-234m"
+      "Pa-234m",
+      "Pa-234"
     ]
   },
   "Ti-44": {
-    "T_half_s": 1893456000.0,
+    "T_half_s": 1893000000.0,
     "daughters": [
       "Sc-44"
     ],
@@ -4064,7 +4094,7 @@
     "tenorm_relevant": false
   },
   "Tl-201": {
-    "T_half_s": 262476.0,
+    "T_half_s": 262840.0,
     "daughters": [
       "Hg-201"
     ],
@@ -4106,7 +4136,7 @@
     "tenorm_relevant": false
   },
   "Tl-207": {
-    "T_half_s": 286.2,
+    "T_half_s": 286.4,
     "parent": "Bi-211",
     "chain": "U-235",
     "daughters": [
@@ -4130,7 +4160,7 @@
     "tenorm_relevant": false
   },
   "Tl-208": {
-    "T_half_s": 183.18,
+    "T_half_s": 183.48,
     "parent": "Bi-212",
     "chain": "Th-232",
     "lines": [
@@ -4185,7 +4215,7 @@
     ]
   },
   "U-234": {
-    "T_half_s": 7745900000000.0,
+    "T_half_s": 7747000000000.0,
     "parent": "Pa-234m",
     "chain": "U-238",
     "daughters": [
@@ -4209,7 +4239,7 @@
     "tenorm_relevant": false
   },
   "U-235": {
-    "T_half_s": 2.221e+16,
+    "T_half_s": 2.2216e+16,
     "chain": "U-235",
     "lines": [
       [
@@ -4287,7 +4317,7 @@
     ]
   },
   "U-238": {
-    "T_half_s": 1.4099e+17,
+    "T_half_s": 1.41e+17,
     "chain": "U-238",
     "daughters": [
       "Th-234"
@@ -4304,7 +4334,7 @@
     "tenorm_relevant": false
   },
   "Y-88": {
-    "T_half_s": 9216864,
+    "T_half_s": 9212800.0,
     "lines": [
       [
         898.042,
@@ -4332,7 +4362,7 @@
     ]
   },
   "Zn-65": {
-    "T_half_s": 21110000.0,
+    "T_half_s": 21082000.0,
     "lines": [
       [
         1115.539,
@@ -4349,8 +4379,9 @@
     ]
   },
   "Zr-95": {
-    "T_half_s": 5532365.0,
+    "T_half_s": 5532400.0,
     "daughters": [
+      "Nb-95m",
       "Nb-95"
     ],
     "is_cascade": true,
@@ -4381,7 +4412,7 @@
     "tenorm_relevant": false
   },
   "Ra-228": {
-    "T_half_s": 181354500.0,
+    "T_half_s": 181500000.0,
     "parent": "Th-232",
     "chain": "Th-232",
     "daughters": [
@@ -4397,6 +4428,6 @@
       "norm_primordial"
     ],
     "tenorm_relevant": false,
-    "_note": "Pure beta-minus, no gamma lines above ~13.5 keV (NaI detector cutoff). Lines deliberately empty. T_half = 5.75 y per NNDC NuDat 3.0."
+    "_note": "Чистый бета-минус; гамма-линии намеренно не включены (ниже отсечки NaI). T½ — DDEP/LNE-LNHB."
   }
 }

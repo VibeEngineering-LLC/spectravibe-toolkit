@@ -3,14 +3,14 @@
 Лицензия MIT из файла `LICENSE` распространяется на код и тексты проекта. На перечисленные ниже сторонние данные она не распространяется: права на них принадлежат их правообладателям.
 
 - **IAEA LiveChart of Nuclides** — ядерные данные (`references/iaea_cache/`, `data/nuclides.json`). Правообладатель — МАГАТЭ (IAEA).
-- **ЛСРМ (LSRM)** — часть данных библиотеки нуклидов (`data/nuclides.json`); названия ПО LSRM и SpectraLine.
+- **ЛСРМ (LSRM)** — названия ПО LSRM и SpectraLine (упоминаются для указания совместимости).
 - **ВНИИФТРИ / ЛСРМ / Аспект** — табличные коэффициенты методики расчёта мощности дозы (`scripts/gamma/dose/lsrm_coeffs.py`).
 - **NIST XCOM** — таблицы ослабления в `scripts/gamma/` (самопоглощение).
 - **ЛСРМ** — пороги из таблицы 14-1 методических материалов (`ci_thresholds.py`).
 - **Аспект** — структура заголовка формата `.spc` (`scripts/gamma/io/aspect_spc.py`).
 - **NIST** — массовые коэффициенты ослабления и энергии рентгеновских линий (`scripts/gamma/dose/data/nai_mu_rho_nist.csv`, `data/xrf_lines.json`).
-- **xraylib** (T. Schoonjans и др., лицензия BSD) — энергии и радиационные вероятности рентгеновских переходов (`data/xray_lines.csv`); нужна только для пересборки таблицы.
-- **DDEP / LNE-LNHB** — интенсивности групп L-излучения Np при распаде Am-241 (`data/xray_lines.csv`).
+- **xraylib** (лицензия BSD-3; © 2009 B. Golosio, A. Brunetti, M. Sanchez del Rio, T. Schoonjans и соавторы) — энергии и радиационные вероятности рентгеновских переходов (`data/xray_lines.csv`); нужна только для пересборки таблицы.
+- **DDEP / LNE-LNHB** — периоды полураспада, схемы распада и рентгеновское излучение (`data/nuclides.json`); интенсивности групп L-излучения Np при распаде Am-241 (`data/xray_lines.csv`). Ссылка на оценки: M.-M. Bé и др., *Table of Radionuclides*, BIPM Monographie-5.
 
 Зависимости Python (numpy, scipy, matplotlib, reportlab, defusedxml) в репозиторий не включены и устанавливаются отдельно под своими лицензиями.
 

@@ -2,7 +2,6 @@
   "_schema": {
     "version": "0.2",
     "scope": "Frequently-used elements only (variant b per user choice). For other Z, refer to references/08b_xrf_lines_catalog.md and load on demand.",
-    "full_database": "data/xray_lines_lsrm.sqlite — all 1766 lines, Z=5..104, 24 line types (Ka/Kb/La/Lb/Lg/Ll/Ln). Source: C:\\LSRM\\NuclideMaster\\XRay_Viewer\\X-ray.mdb (imported 2026-07-04). Query: SELECT element,Z,line,energy_keV,intensity FROM xray_lines WHERE energy_keV BETWEEN ? AND ?",
     "fields": {
       "Z": "atomic number",
       "K": "[Ka1, Ka2, Kb1, Kb2_or_null] in keV",
@@ -11,7 +10,7 @@
       "K_beta_ratio": "Kb_total / Ka_total intensity ratio (~0.20-0.25)",
       "context": "where this element is typically seen in our pipeline"
     },
-    "sources": "NIST X-Ray Transition Energies Database (Deslattes 2003) + Bearden 1967 via reference 08b_xrf_lines_catalog.md. Full DB: LSRM NuclideMaster (2026-07-04)."
+    "sources": "NIST X-Ray Transition Energies Database (Deslattes 2003) + Bearden 1967 via reference 08b_xrf_lines_catalog.md."
   },
 
   "Fe": {
